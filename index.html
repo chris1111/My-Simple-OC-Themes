@@ -317,7 +317,7 @@ header {
   margin: 40px auto;
   padding: 0 32px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(6, 1fr);
   gap: 16px;
   scroll-margin-top: 100px; /* Fixes navigation overlap */
 }
@@ -350,11 +350,33 @@ header {
 }
 .quick-link:nth-child(2) .icon { background: rgba(160,107,255,0.12); color: var(--accent-2); }
 .quick-link:nth-child(3) .icon { background: rgba(255,107,157,0.12); color: var(--accent-3); }
-.quick-link .text { display: flex; flex-direction: column; }
+.quick-link .text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
 .quick-link .text strong { font-size: 14px; font-weight: 600; }
 .quick-link .text span { font-size: 12px; color: var(--fg-mute); }
 .quick-link .arrow { margin-left: auto; color: var(--fg-mute); transition: transform .2s; }
 .quick-link:hover .arrow { transform: translateX(4px); color: var(--accent); }
+
+/* Quick links: tall cards, all the same size */
+.quick-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.quick-link {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 244px;
+  min-height: 285px;
+  padding: 26px 20px;
+  gap: 22px;
+  border-radius: 18px;
+}
+.quick-link .icon { width: 60px; height: 60px; border-radius: 15px; font-size: 24px; }
+.quick-link .text { gap: 10px; }
+.quick-link .text strong { font-size: 16px; font-weight: 700; }
+.quick-link .text span { font-size: 13px; line-height: 1.5; }
+.quick-link .arrow { position: absolute; top: 24px; right: 22px; transform: rotate(-45deg); }
+.quick-link:hover .arrow { transform: rotate(-45deg) translateX(4px); }
+@media (max-width: 540px) {
+  .quick-link { width: 100%; min-height: 0; }
+}
 
 /* Section heading */
 .section-head {
@@ -644,6 +666,11 @@ footer a:hover { color: var(--accent); }
 </section>
 
 <section class="quick-links">
+  <a href="https://github.com/chris1111/OC-Theme-Builder" target="_blank" class="quick-link" id="backgrounds">
+    <div class="icon"><i class="fa-solid fa-image"></i></div>
+    <div class="text"><strong>Create are own Theme </strong><span>You can do it</span></div>
+    <i class="fa-solid fa-arrow-right arrow"></i>
+  </a>
   <a href="https://github.com/chris1111/My-Simple-OC-Themes/blob/master/Background%20Collections.md" target="_blank" class="quick-link" id="backgrounds">
     <div class="icon"><i class="fa-solid fa-image"></i></div>
     <div class="text"><strong>Background Collections</strong><span>Wallpapers for all themes</span></div>
@@ -652,6 +679,11 @@ footer a:hover { color: var(--accent); }
   <a href="https://github.com/chris1111/My-Simple-OC-Themes/blob/master/Setup-PickerVariant.md" target="_blank" class="quick-link" id="setup">
     <div class="icon"><i class="fa-solid fa-sliders"></i></div>
     <div class="text"><strong>Flavours Setup Guide</strong><span>Configure PickerVariant</span></div>
+    <i class="fa-solid fa-arrow-right arrow"></i>
+  </a>
+  <a href="https://github.com/chris1111/My-Simple-OC-Themes/raw/refs/heads/master/SSD_Icons/NewIcons-OC-1.0.9.zip" class="quick-link">
+    <div class="icon"><i class="fa-solid fa-download"></i></div>
+    <div class="text"><strong>New OC Icons</strong><span>The OC 1.0.9 release includes three new icons: CapsLock.icns, OpticalDrive.icns, SdCard.icns for use with any of the themes</span></div>
     <i class="fa-solid fa-arrow-right arrow"></i>
   </a>
   <a href="https://github.com/chris1111/My-Simple-OC-Themes" target="_blank" class="quick-link">
